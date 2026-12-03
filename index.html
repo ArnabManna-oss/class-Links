@@ -1,229 +1,243 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>NeoLinks - Sci-Fi Link Hub</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arnab Computer Tuitions | Learning Hub</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body{
-    min-height:100vh;
-    font-family:'Poppins',sans-serif;
-    background:
-        radial-gradient(circle at top, #1f1147 0%, #090114 40%, #020205 100%);
-    overflow-x:hidden;
-    color:white;
-    position:relative;
+:root {
+    --mint: #6FFFD2;
+    --mint-light: #B5FFE8;
+    --mint-dark: #00C995;
+    --bg: #031A16;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(
+        circle at top,
+        #104638 0%,
+        #061F19 45%,
+        #020B09 100%
+    );
+    overflow-x: hidden;
+    color: white;
+    position: relative;
 }
 
 /* Animated background */
 
-.stars{
-    position:fixed;
-    width:100%;
-    height:100%;
-    overflow:hidden;
-    z-index:-2;
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -2;
+    pointer-events: none;
 }
 
-.star{
-    position:absolute;
-    width:2px;
-    height:2px;
-    background:white;
-    border-radius:50%;
+.star {
+    position: absolute;
+    background: var(--mint-light);
+    border-radius: 50%;
     animation: twinkle linear infinite;
 }
 
-@keyframes twinkle{
-    0%{opacity:0.2; transform:scale(1);}
-    50%{opacity:1; transform:scale(1.8);}
-    100%{opacity:0.2; transform:scale(1);}
+@keyframes twinkle {
+    0% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.8); }
+    100% { opacity: 0.2; transform: scale(1); }
 }
 
-.glow1,.glow2{
-    position:fixed;
-    border-radius:50%;
-    filter:blur(100px);
-    z-index:-1;
+.glow1, .glow2 {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(110px);
+    z-index: -1;
+    pointer-events: none;
 }
 
-.glow1{
-    width:300px;
-    height:300px;
-    background:#00f7ff55;
-    top:-100px;
-    left:-100px;
+.glow1 {
+    width: 320px;
+    height: 320px;
+    background: #00FFB355;
+    top: -100px;
+    left: -100px;
 }
 
-.glow2{
-    width:350px;
-    height:350px;
-    background:#ff00ff44;
-    bottom:-120px;
-    right:-100px;
+.glow2 {
+    width: 350px;
+    height: 350px;
+    background: #00C99544;
+    bottom: -120px;
+    right: -100px;
 }
 
-/* Main Card */
+/* Main container */
 
-.container{
-    width:100%;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    padding:40px 20px;
+.container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
 }
 
-.card{
-    width:100%;
-    max-width:430px;
-    background:rgba(255,255,255,0.05);
-    border:1px solid rgba(255,255,255,0.1);
-    backdrop-filter:blur(14px);
-    border-radius:30px;
-    padding:35px 25px;
+.card {
+    width: 100%;
+    max-width: 480px;
+    background: rgba(15, 70, 55, 0.32);
+    border: 1px solid rgba(111, 255, 210, 0.25);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 30px;
+    padding: 35px 25px;
     box-shadow:
-        0 0 30px rgba(0,255,255,0.15),
-        inset 0 0 20px rgba(255,255,255,0.05);
-    text-align:center;
-    position:relative;
-    overflow:hidden;
+        0 0 35px rgba(0, 255, 179, 0.12),
+        inset 0 0 25px rgba(111, 255, 210, 0.05);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
 }
 
-.card::before{
-    content:'';
-    position:absolute;
-    width:180%;
-    height:180%;
-    background:linear-gradient(
+.card::before {
+    content: '';
+    position: absolute;
+    width: 180%;
+    height: 180%;
+    background: linear-gradient(
         45deg,
         transparent,
-        rgba(0,255,255,0.08),
+        rgba(111, 255, 210, 0.07),
         transparent
     );
-    top:-40%;
-    left:-40%;
-    animation: rotateGlow 8s linear infinite;
+    top: -40%;
+    left: -40%;
+    animation: rotateGlow 10s linear infinite;
+    pointer-events: none;
 }
 
-@keyframes rotateGlow{
-    0%{transform:rotate(0deg);}
-    100%{transform:rotate(360deg);}
+@keyframes rotateGlow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
 
-.content{
-    position:relative;
-    z-index:2;
+.content {
+    position: relative;
+    z-index: 2;
 }
 
-.profile{
-    width:120px;
-    height:120px;
-    border-radius:50%;
-    border:3px solid #00f7ff;
-    margin:auto;
-    overflow:hidden;
-    box-shadow:0 0 20px #00f7ff;
+/* Heading */
+
+h1 {
+    margin-top: 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.85rem;
+    color: var(--mint);
+    text-shadow: 0 0 15px rgba(111, 255, 210, 0.7);
+    line-height: 1.5;
 }
 
-.profile img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
+.tag {
+    margin-top: 12px;
+    font-size: 0.88rem;
+    color: #C5F8E8;
+    line-height: 1.8;
 }
 
-h1{
-    margin-top:18px;
-    font-family:'Orbitron',sans-serif;
-    font-size:2rem;
-    color:#00f7ff;
-    text-shadow:0 0 15px #00f7ff;
+/* Course links */
+
+.links {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
 }
 
-.tag{
-    margin-top:8px;
-    font-size:0.95rem;
-    color:#cfd8ff;
+.link-btn {
+    text-decoration: none;
+    color: #E8FFF7;
+    padding: 16px 14px;
+    border-radius: 17px;
+    font-weight: 500;
+    font-size: 0.91rem;
+    position: relative;
+    overflow: hidden;
+    background: rgba(111, 255, 210, 0.07);
+    border: 1px solid rgba(111, 255, 210, 0.20);
+    transition: all 0.35s ease;
+    box-shadow: 0 0 12px rgba(0, 255, 179, 0.06);
 }
 
-.links{
-    margin-top:30px;
-    display:flex;
-    flex-direction:column;
-    gap:18px;
-}
-
-.link-btn{
-    text-decoration:none;
-    color:white;
-    padding:16px;
-    border-radius:18px;
-    font-weight:500;
-    position:relative;
-    overflow:hidden;
-    background:rgba(255,255,255,0.08);
-    border:1px solid rgba(255,255,255,0.15);
-    transition:0.35s;
-    box-shadow:0 0 10px rgba(0,255,255,0.1);
-}
-
-.link-btn::before{
-    content:'';
-    position:absolute;
-    top:0;
-    left:-100%;
-    width:100%;
-    height:100%;
-    background:linear-gradient(
+.link-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
         90deg,
         transparent,
-        rgba(255,255,255,0.25),
+        rgba(181, 255, 232, 0.20),
         transparent
     );
-    transition:0.6s;
+    transition: 0.6s;
 }
 
-.link-btn:hover::before{
-    left:100%;
+.link-btn:hover::before {
+    left: 100%;
 }
 
-.link-btn:hover{
-    transform:translateY(-5px) scale(1.02);
-    background:rgba(0,255,255,0.12);
-    border-color:#00f7ff;
+.link-btn:hover {
+    transform: translateY(-4px) scale(1.02);
+    background: rgba(0, 255, 179, 0.16);
+    border-color: var(--mint);
+    color: var(--mint-light);
     box-shadow:
-        0 0 20px rgba(0,255,255,0.4),
-        0 0 40px rgba(0,255,255,0.2);
+        0 0 20px rgba(0, 255, 179, 0.30),
+        0 0 35px rgba(0, 255, 179, 0.12);
 }
 
-.footer{
-    margin-top:28px;
-    font-size:0.8rem;
-    color:#9aa8ff;
+/* Footer */
+
+.footer {
+    margin-top: 30px;
+    font-size: 0.78rem;
+    color: #8EDFC4;
+    letter-spacing: 1px;
 }
 
 /* Responsive */
 
-@media(max-width:500px){
-
-    .card{
-        padding:30px 20px;
+@media(max-width: 500px) {
+    .card {
+        padding: 30px 18px;
     }
 
-    h1{
-        font-size:1.7rem;
+    h1 {
+        font-size: 1.55rem;
+    }
+
+    .link-btn {
+        font-size: 0.84rem;
+        padding: 15px 10px;
     }
 }
 </style>
 </head>
+
 <body>
 
 <div class="stars" id="stars"></div>
@@ -231,187 +245,179 @@ h1{
 <div class="glow2"></div>
 
 <div class="container">
-    <div class="card">
-        <div class="content">
-<!-- 
-            <div class="profile">
-                <img src="https://i.pravatar.cc/300" alt="profile">
-            </div> -->
+<div class="card">
+<div class="content">
 
-            <h1>Arnab Computer Tuitions</h1>
-            <p class="tag">
-                🚀 Developer • AI Explorer • Augmented Reality 
-            </p>
+<h1>🌿 Arnab Computer Tuitions</h1>
 
-            <div class="links">
+<p class="tag">
+    🚀 Developer • 🤖 AI Explorer • 🥽 Augmented Reality
+    <br>
+    <span style="color:#6FFFD2;">Your Gateway to Coding & Technology</span>
+</p>
 
-<a href="https://youtu.be/RilSa1XnSHo" class="link-btn">
-    📘 Class 1 - Functions
+<div class="links">
+
+<a href="https://youtu.be/RilSa1XnSHo" class="link-btn" target="_blank" rel="noopener noreferrer">
+    🧩 Class 1 – Functions
 </a>
 
-<a href="https://youtu.be/YXwNbLLGRWg" class="link-btn">
-    🧠 Class 2 Part 1 - Python Basics
+<a href="https://youtu.be/YXwNbLLGRWg" class="link-btn" target="_blank" rel="noopener noreferrer">
+    🐍 Class 2 Part 1 – Python Basics
 </a>
 
-<a href="https://youtu.be/lSSKT2u93vI" class="link-btn">
-    ⚡ Class 2 Part 2 - Practice Session
+<a href="https://youtu.be/lSSKT2u93vI" class="link-btn" target="_blank" rel="noopener noreferrer">
+    💻 Class 2 Part 2 – Practice Session
 </a>
 
-<a href="https://youtu.be/s1wVqp7FH1I" class="link-btn">
-    🔥 Class 3 - Advanced Functions
-</a>
-
-<a href="#" class="link-btn">
-    🧪 Class 4 - HackerRank Test
-</a>
-
-<a href="https://youtu.be/YfvWT0LXKrQ" class="link-btn">
-    📚 Class 5 - Modules & Libraries Day 1
-</a>
-
-<a href="https://youtu.be/kUzmo6lII6E" class="link-btn">
-    💻 Class 6 - Modules Day 2
+<a href="https://youtu.be/s1wVqp7FH1I" class="link-btn" target="_blank" rel="noopener noreferrer">
+    ⚙️ Class 3 – Advanced Functions
 </a>
 
 <a href="#" class="link-btn">
-    🎯 Class 7 - Functions & Modules Test
+    🏆 Class 4 – HackerRank Test
 </a>
 
-<a href="https://youtu.be/jZcFzL17Wu0" class="link-btn">
-    🚀 Class 8 - Coding Class
+<a href="https://youtu.be/YfvWT0LXKrQ" class="link-btn" target="_blank" rel="noopener noreferrer">
+    📦 Class 5 – Modules & Libraries Day 1
 </a>
 
-<a href="https://youtu.be/0D577kWHqrQ" class="link-btn">
-    ❓ Class 9 - Coding Session + Doubts
+<a href="https://youtu.be/kUzmo6lII6E" class="link-btn" target="_blank" rel="noopener noreferrer">
+    📚 Class 6 – Modules Day 2
 </a>
 
-
-
-<a href="#" class="link-btn" target="_blank">
-    Class 10 list dictionary coding session 
+<a href="#" class="link-btn">
+    📝 Class 7 – Functions & Modules Test
 </a>
 
-
-<a href="https://youtu.be/Uzx3Uob0ia8" class="link-btn" target="_blank">
-    Class 11 - Doubts clearance List , Dictionaries 
+<a href="https://youtu.be/jZcFzL17Wu0" class="link-btn" target="_blank" rel="noopener noreferrer">
+    🚀 Class 8 – Coding Class
 </a>
 
-
-<a href="https://youtu.be/HGZ8_cD4IJM" class="link-btn" target="_blank">
-    Class 12 -  File Handeling using Python ---> Read functions
+<a href="https://youtu.be/0D577kWHqrQ" class="link-btn" target="_blank" rel="noopener noreferrer">
+    💡 Class 9 – Coding Session & Doubts
 </a>
 
-
-<a href="#" class="link-btn" target="_blank">
-    Class no 13 Write operations in File | No video
+<a href="#" class="link-btn">
+    📋 Class 10 – List & Dictionary Coding Session
 </a>
 
-
-<a href="https://youtu.be/er8usvY1BWc" class="link-btn" target="_blank">
-    class no 14 File handelling Binary files
+<a href="https://youtu.be/Uzx3Uob0ia8" class="link-btn" target="_blank" rel="noopener noreferrer">
+    🔍 Class 11 – Doubt Clearance: Lists & Dictionaries
 </a>
 
-
-<a href="https://youtu.be/V0G4_KDG5m4" class="link-btn" target="_blank">
-    Day 14 Binary files operations 
+<a href="https://youtu.be/HGZ8_cD4IJM" class="link-btn" target="_blank" rel="noopener noreferrer">
+    📖 Class 12 – File Handling: Read Operations
 </a>
 
-
-
-<a href="https://www.youtube.com/watch?v=6cEQLsWHmuc" class="link-btn" target="_blank">
-    CSV files
+<a href="#" class="link-btn">
+    ✍️ Class 13 – File Handling: Write Operations (No Video)
 </a>
 
-
-<a href="https://youtu.be/EEiAWl-gcgY" class="link-btn" target="_blank">
-    Networking 1 | Day 1
+<a href="https://youtu.be/er8usvY1BWc" class="link-btn" target="_blank" rel="noopener noreferrer">
+    🗂️ Class 14 – Binary File Handling
 </a>
 
-
-<a href="https://youtu.be/bHYH1-pYCnE" class="link-btn" target="_blank">
-    Networking Day 2 
+<a href="https://youtu.be/V0G4_KDG5m4" class="link-btn" target="_blank" rel="noopener noreferrer">
+    🔐 Day 14 – Binary File Operations
 </a>
 
-
-<a href="https://youtu.be/a4hWvbZJBj0" class="link-btn" target="_blank">
-    Data structures Day 1
+<a href="https://www.youtube.com/watch?v=6cEQLsWHmuc" class="link-btn" target="_blank" rel="noopener noreferrer">
+    📊 CSV Files – Data Handling
 </a>
 
-<a href="https://youtu.be/vz8AzAP70_I" class="link-btn" target="_blank">
-    Data structures Day 2
+<a href="https://youtu.be/EEiAWl-gcgY" class="link-btn" target="_blank" rel="noopener noreferrer">
+    🌐 Networking 1 – Day 1
 </a>
 
-<a href="https://youtu.be/8QptvSkBqDI" class="link-btn" target="_blank">
-    Data structures Day 3
+<a href="https://youtu.be/bHYH1-pYCnE" class="link-btn" target="_blank" rel="noopener noreferrer">
+    📡 Networking 1 – Day 2
 </a>
 
-
-<a href="https://youtu.be/WfCFXHp5LO4" class="link-btn" target="_blank">
-    Networking 2 Day 1
+<a href="https://youtu.be/a4hWvbZJBj0" class="link-btn" target="_blank" rel="noopener noreferrer">
+    🧠 Data Structures – Day 1
 </a>
 
-<a href="https://youtu.be/k86ICxQlNc8" class="link-btn" target="_blank">
-    Networking 2 Day 2
+<a href="https://youtu.be/vz8AzAP70_I" class="link-btn" target="_blank" rel="noopener noreferrer">
+    🔗 Data Structures – Day 2
 </a>
 
-<a href="https://youtu.be/BSsV5LFcrSw" class="link-btn" target="_blank">
-    DBMS theory  Day 1
+<a href="https://youtu.be/8QptvSkBqDI" class="link-btn" target="_blank" rel="noopener noreferrer">
+    🧮 Data Structures – Day 3
 </a>
 
-<a href="https://youtu.be/3MVGgdeo2KI" class="link-btn" target="_blank">
-    DBMS Practical  Day 2 SQL
-</a>
-<a href="https://youtu.be/mjvt9w-qChM" class="link-btn" target="_blank">
-    DBMS Practical  Day 3 SQL
+<a href="https://youtu.be/WfCFXHp5LO4" class="link-btn" target="_blank" rel="noopener noreferrer">
+    🌍 Networking 2 – Day 1
 </a>
 
+<a href="https://youtu.be/k86ICxQlNc8" class="link-btn" target="_blank" rel="noopener noreferrer">
+    🔌 Networking 2 – Day 2
+</a>
+
+<a href="https://youtu.be/BSsV5LFcrSw" class="link-btn" target="_blank" rel="noopener noreferrer">
+    🗄️ DBMS Theory – Day 1
+</a>
+
+<a href="https://youtu.be/3MVGgdeo2KI" class="link-btn" target="_blank" rel="noopener noreferrer">
+    💾 DBMS Practical – Day 2: SQL
+</a>
+
+<a href="https://youtu.be/mjvt9w-qChM" class="link-btn" target="_blank" rel="noopener noreferrer">
+    🧑‍💻 DBMS Practical – Day 3: SQL
+</a>
+
+<a href="https://youtu.be/h9aj48meKtM" class="link-btn" target="_blank" rel="noopener noreferrer">
+    🔗 DBMS Practical – Day 4: SQL Joins
+</a>
 
 </div>
 
-            <div class="footer">
-                ⚡ NeoLinks v1.0 • Designed in Cyber Space
-            </div>
+<div class="footer">
+    ✨ NEO LINKS • MINT EDITION
+    <br>
+    🌱 Learn • Code • Create • Innovate
+</div>
 
-        </div>
-    </div>
+</div>
+</div>
 </div>
 
 <script>
-// Generate stars
+// Generate animated stars
 
 const starsContainer = document.getElementById('stars');
 
-for(let i=0;i<180;i++){
-
+for (let i = 0; i < 180; i++) {
     const star = document.createElement('div');
     star.classList.add('star');
 
-    star.style.left = Math.random()*100 + 'vw';
-    star.style.top = Math.random()*100 + 'vh';
+    star.style.left = Math.random() * 100 + 'vw';
+    star.style.top = Math.random() * 100 + 'vh';
 
-    const size = Math.random()*3;
+    const size = Math.random() * 3 + 1;
     star.style.width = size + 'px';
     star.style.height = size + 'px';
 
-    star.style.animationDuration = (2 + Math.random()*4) + 's';
+    star.style.animationDuration = (2 + Math.random() * 4) + 's';
+    star.style.animationDelay = Math.random() * 4 + 's';
 
     starsContainer.appendChild(star);
 }
 
-// Mouse glow effect
+// Mouse glow effect (desktop only)
 
-document.addEventListener('mousemove',(e)=>{
-
-    const x = e.clientX;
-    const y = e.clientY;
-
-    document.body.style.background = `
-    radial-gradient(circle at ${x}px ${y}px,
-    rgba(0,255,255,0.15),
-    #090114 35%,
-    #020205 70%)
-    `;
-});
+if (window.matchMedia('(pointer: fine)').matches) {
+    document.addEventListener('mousemove', (e) => {
+        document.body.style.background = `
+            radial-gradient(
+                circle at ${e.clientX}px ${e.clientY}px,
+                rgba(0, 255, 179, 0.12),
+                #061F19 38%,
+                #020B09 75%
+            )
+        `;
+    });
+}
 </script>
 
 </body>
